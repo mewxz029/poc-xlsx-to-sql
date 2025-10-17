@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # Development mode - run both frontend and backend with hot reload
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: base
+    container_name: xlsx-to-sql-dev
+    ports:
+      - "3000:3000"  # Backend API
+      - "5173:5173"  # Frontend dev server
+    volumes:
+      # Persist SQLite database
+      - ./data:/app/data
+      # Mount source code for hot reload
+      - ./src:/app/src
+      - ./prisma:/app/prisma
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./package.json:/app/package.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./index.html:/app/index.html
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=file:/app/data/dev.db
+      - VITE_API_URL=http://localhost:3000
+    restart: unless-stopped
+    command: sh -c "bun install && bunx prisma generate && bunx prisma migrate deploy && bun run dev"

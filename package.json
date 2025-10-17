@@ -1,0 +1,31 @@
+{
+  "name": "poc-xlsx-to-sql",
+  "version": "1.0.0",
+  "description": "POC for importing Excel serial codes to database via Prisma",
+  "type": "module",
+  "scripts": {
+    "dev:backend": "bun run src/backend/index.ts",
+    "dev:frontend": "vite",
+    "dev": "concurrently \"bun run dev:backend\" \"bun run dev:frontend\"",
+    "build": "vite build",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.1.1",
+    "@prisma/client": "^6.1.0",
+    "elysia": "^1.1.23",
+    "vue": "^3.5.13",
+    "vue-router": "^4.6.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "concurrently": "^9.1.2",
+    "prisma": "^6.1.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vue-tsc": "^2.2.0"
+  }
+}
